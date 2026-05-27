@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HFCL - Empowering the World's Largest Data Centers</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* Global CSS (from index.css & App.css) */
+        :root {
+            --primary-purple: #2D008E;
+            --primary-orange: #FF4E00;
+            --text-dark: #1A1A1A;
+            --text-light: #F5F5F7;
+            --bg-white: #FFFFFF;
+            --bg-gray: #F8F9FA;
+            --accent-blue: #007AFF;
+            --font-main: 'Neue Haas Grotesk Display Pro', sans-serif;
+            --spacer: 1rem;
+            --section-padding: 5rem 2rem;
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 3rem 1.25rem;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.5;
+            font-weight: 400;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            min-width: 320px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.2s;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-orange {
+            width: fit-content;
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 10px 10px 10px 24px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+            border-radius: 4px;
+            text-decoration: none;
+            overflow: hidden;
+        }
+
+        .icon-embed {
+            width: 48px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .btn-orange svg,
+        .icon-embed svg {
+            width: 42px;
+            height: 24px;
+            transition: transform 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+        }
+
+        .btn-orange:hover svg,
+        .read-more-btn:hover svg {
+            transform: translateX(-18px);
+        }
+
+        .button_square,
+        .read-more-btn .button_square {
+            transition: fill 0.3s ease;
+        }
+
+        .btn-orange:hover,
+        .read-more-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .section-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .btn-wrapper {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .playbook-tag {
+            font-weight: 500;
+            color: #FFFFFF;
+            border: 1px solid white;
+            padding: 4px 12px;
+            border-radius: 5rem;
+            width: fit-content;
+        }
+
+        /* Navbar CSS */
+        .navbar {
+            z-index: 1000;
+            width: 100%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            background-color: white;
+            color: black;
+            padding: 0 4rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-side {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.25rem;
+            align-items: center;
+        }
+
+        .nav-links li {
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item-head {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 2.5rem;
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+
+        /* Add a bridge to prevent closing on gap */
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: transparent;
+        }
+
+        .dropdown-trigger:hover .dropdown-menu {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Products dropdown specific placement */
+        .products-trigger .dropdown-menu {
+            left: -150px;
+            transform: translateX(0) translateY(10px);
+        }
+
+        .products-trigger:hover .dropdown-menu {
+            transform: translateX(0) translateY(0);
+        }
+
+        .products-dropdown {
+            width: 900px;
+            display: flex;
+            justify-content: space-between;
+            gap: 2.5rem;
+            padding: 2.5rem;
+        }
+
+        .about-dropdown,
+        .insights-dropdown {
+            min-width: 250px;
+            padding: 1.5rem 0;
+            left: 50%;
+            flex-direction: column;
+        }
+
+        .about-dropdown ul,
+        .insights-dropdown ul {
+            width: 100%;
+        }
+
+        .dropdown-column {
+            flex: 1;
+        }
+
+        .dropdown-column h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--primary-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-column ul li,
+        .about-dropdown ul li,
+        .insights-dropdown ul li {
+            padding: 0.4rem 0;
+            font-size: 14px;
+            color: #555;
+            width: 100%;
+            justify-content: flex-start;
+            line-height: 1.4;
+        }
+
+        .dropdown-column ul li a,
+        .about-dropdown ul li a,
+        .insights-dropdown ul li a {
+            transition: color 0.2s;
+        }
+
+        .dropdown-column ul li:hover a,
+        .about-dropdown ul li:hover a,
+        .insights-dropdown ul li:hover a {
+            color: var(--primary-orange);
+        }
+
+        .about-dropdown ul li,
+        .insights-dropdown ul li {
+            padding: 0.65rem 2rem;
+        }
+
+        .dropdown-column ul li:hover a,
+        .about-dropdown ul li:hover a,
+        .insights-dropdown ul li:hover a {
+            color: var(--primary-orange);
+        }
+
+        .new-tag {
+            background-color: var(--primary-orange);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: 6px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            cursor: pointer;
+            z-index: 1002;
+            position: relative;
+        }
+
+        /* Hero CSS */
+        .hero {
+            position: relative;
+            height: 60vh;
+            min-height: 450px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+            padding: 0 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            transform: scale(1.1);
+            transition: transform 1.8s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+        }
+
+        .hero.active .hero-bg {
+            transform: scale(1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* Advantage CSS */
+        .advantage {
+            padding: var(--section-padding);
+            background-color: white;
+        }
+
+        .advantage-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .advantage-left {
+            flex: 1.4;
+            min-width: 300px;
+        }
+
+        .advantage-right {
+            flex: 1.3;
+            min-width: 300px;
+        }
+
+        .advantage-left h2 {
+            font-size: 3rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .advantage-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .advantage-right p {
+            font-size: 1.25rem;
+            color: #6D6A74;
+            line-height: 1.6;
+        }
+
+        /* Features CSS */
+        .features {
+            background: linear-gradient(85.14deg, #19083C 0%, #371186 100%);
+            color: white;
+            padding: var(--section-padding);
+        }
+
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: start;
+            gap: 4rem;
+            margin-top: 5rem;
+        }
+
+        .feature-card {
+            /* flex: 1; */
+            width: 30%;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-icon {
+            color: #8E6BFD;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Portfolio CSS */
+        .portfolio {
+            padding: var(--section-padding);
+            background-color: white;
+        }
+
+        .portfolio-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .portfolio-card {
+            flex: 1 1 calc(50% - 1rem);
+            min-width: 300px;
+            background-color: #F5F4F8;
+            display: flex;
+            height: 276px;
+            padding: 10px;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-image {
+            width: 45%;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .portfolio-info {
+            width: 55%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            gap: 1rem;
+            padding-right: 1rem;
+            position: relative;
+        }
+
+        .portfolio-info h3 {
+            padding-top: 1rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .portfolio-info p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .portfolio-info .icon-embed {
+            /* position: absolute; */
+            left: -10px;
+            bottom: 50px;
+        }
+
+
+        /* How It Works CSS */
+        .how-it-works {
+            padding: var(--section-padding);
+            background-color: white;
+        }
+
+        .how-it-works-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 3rem;
+        }
+
+        .how-it-works-grid .steps-grid {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .how-it-works-grid .visual-area {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .steps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .step-card {
+            flex: 1 1 calc(50% - 6px);
+            min-width: 200px;
+            padding: 2rem;
+            border: 1px solid #DAD8E3;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border: 1px solid #c4c3c7;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background-color: #fcfcfc;
+            transform: scale(1.05);
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .step-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .visual-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Agility CSS */
+        .agility {
+            padding: var(--section-padding);
+            padding-bottom: 0;
+        }
+
+        .agility-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .agility-card {
+            flex: 1 1 calc(50% - 1rem);
+            min-width: 300px;
+            background-color: #F5F4F8;
+            display: flex;
+            padding: 2rem;
+            gap: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .agility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .agility-image {
+            width: 40%;
+            height: 248px;
+        }
+
+        .agility-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .agility-info {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .agility-info h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .agility-info p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Insights CSS */
+        .insights {
+            padding: var(--section-padding);
+            background-color: white;
+        }
+
+        .insights-feature-card {
+            display: flex;
+            background: linear-gradient(85.14deg, #1F094B 0%, #3B0F95 100%);
+            color: white;
+            min-height: 450px;
+            /* height: 550px; */
+        }
+
+        .insights-content {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .insights-content h3 {
+            font-size: 2.25rem;
+            line-height: 1.2;
+            font-weight: 400;
+        }
+
+        .insights-content p {
+            font-size: 1rem;
+            opacity: 0.8;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .read-more-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: fit-content;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .read-more-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FC5100;
+        }
+
+        .insights-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .insights-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .insights-nav {
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 1px solid #E0E0E0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--primary-purple);
+            color: var(--primary-purple);
+        }
+
+        /* CTA CSS */
+        .cta-section {
+            padding: var(--section-padding);
+            background: linear-gradient(85.14deg, #F7E4FD 0%, #FFEBD9 100%);
+        }
+
+        .cta-content h2 {
+            font-size: 2.75rem;
+            font-weight: 500;
+        }
+
+        .cta-content p {
+            font-size: 1.25rem;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        .cta-btn {
+            background-color: white;
+            padding: 0.75rem 1.5rem;
+            margin-top: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: black;
+            font-weight: 400;
+        }
+
+        /* FAQ CSS */
+        .faq-section {
+            padding: var(--section-padding);
+            background-color: white;
+        }
+
+        .faq-grid {
+            display: flex;
+            gap: 100px;
+        }
+
+        .faq-left {
+            flex: 0 0 300px;
+        }
+
+        .faq-right {
+            flex: 1;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #E5E5E5;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+            cursor: pointer;
+        }
+
+        .faq-question h3 {
+            font-size: 20px;
+            font-weight: 400;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 800px;
+            padding-bottom: 40px;
+        }
+
+        .faq-answer p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        /* Footer CSS */
+        .footer-main {
+            background-color: #003362;
+            color: white;
+            padding: var(--section-padding);
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4rem;
+        }
+
+        .footer-grid .footer-section:nth-child(1) {
+            flex: 1.5;
+            min-width: 280px;
+        }
+
+        .footer-grid .footer-section:nth-child(2) {
+            flex: 1.2;
+            min-width: 250px;
+        }
+
+        .footer-grid .footer-section:nth-child(3) {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .useful-links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .useful-links-grid .links-col:nth-child(1) {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .useful-links-grid .links-col:nth-child(2) {
+            flex: 1.2;
+            min-width: 120px;
+        }
+
+        .links-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .links-col a {
+            color: white;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .links-col a:hover {
+            text-decoration: underline;
+            opacity: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .linkedin-badge {
+            display: inline-flex;
+            flex-direction: column;
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .badge-header {
+            background: #0077b5;
+            padding: 4px 8px;
+            color: white;
+            font-size: 12px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .badge-count {
+            color: #333;
+            padding: 4px 8px;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .footer-bottom-bar {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .word-reveal-container h2 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: inherit;
+            line-height: 1.2;
+        }
+
+        /* SVG Button Animations (Simplified) */
+        .icon-wrapper {
+            position: relative;
+            width: 24px;
+            height: 24px;
+        }
+
+        .btn-orange:hover i,
+        .read-more-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        i {
+            transition: transform 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 0 1.25rem;
+            }
+
+            .advantage-left,
+            .advantage-right,
+            .feature-card,
+            .portfolio-card,
+            .how-it-works-grid .steps-grid,
+            .how-it-works-grid .visual-area,
+            .agility-card,
+            .footer-section {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+
+            .features-grid {
+                gap: 2.5rem;
+            }
+
+            .feature-card {
+                flex: 1 1 calc(50% - 1.25rem);
+            }
+
+            .faq-grid {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .faq-left {
+                flex: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: absolute;
+                top: 50px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1001;
+            }
+
+            .nav-links.mobile-open {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+            .btn-wrapper {
+            flex-direction: column;
+        }
+
+            .nav-links li {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .nav-item-head,
+            .nav-links li>a {
+                width: 100%;
+                padding: 1rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                box-sizing: border-box;
+                cursor: pointer;
+            }
+
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+                display: none !important;
+                opacity: 1;
+                pointer-events: auto;
+                background: #f9f9f9;
+            }
+
+            .dropdown-trigger:hover .dropdown-menu {
+                display: none !important;
+            }
+
+            .dropdown-trigger.active {
+                background: #f5f5f5;
+            }
+
+            .dropdown-trigger.active .dropdown-menu {
+                display: block !important;
+            }
+
+            .products-dropdown,
+            .about-dropdown,
+            .insights-dropdown {
+                width: 100%;
+                max-width: 100%;
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+            }
+
+            .products-dropdown .dropdown-column {
+                width: 100%;
+                padding: 1rem 2rem;
+                border-bottom: 1px solid #eee;
+            }
+
+            .products-dropdown .dropdown-column:last-child {
+                border-bottom: none;
+            }
+
+            .products-dropdown .dropdown-column h4 {
+                margin-bottom: 0.75rem;
+            }
+
+            .products-dropdown .dropdown-column ul li,
+            .about-dropdown ul li,
+            .insights-dropdown ul li {
+                padding: 0.5rem 0;
+                width: 100%;
+                border-bottom: 1px solid #eee;
+            }
+
+            .about-dropdown ul,
+            .insights-dropdown ul {
+                padding: 0;
+                width: 100%;
+            }
+
+            .about-dropdown ul li:last-child,
+            .insights-dropdown ul li:last-child {
+                border-bottom: none;
+            }
+
+            .about-dropdown ul li a,
+            .insights-dropdown ul li a {
+                display: block;
+                padding: 0.5rem 2rem;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .hero {
+                padding: 0 2rem;
+                height: 50vh;
+            }
+
+            .hero-content h1 {
+                font-size: 2.25rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .features-grid .feature-card {
+                flex: 1 1 100%;
+            }
+
+            .portfolio-card,
+            .agility-card {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .portfolio-image,
+            .portfolio-info,
+            .agility-image,
+            .agility-info {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .portfolio-image {
+                height: 200px;
+            }
+
+            .agility-image {
+                height: 200px;
+            }
+
+            .insights-feature-card {
+                flex-direction: column;
+            }
+
+            .insights-content {
+                padding: 2rem 1.25rem;
+            }
+
+            .faq-question h3 {
+                font-size: 18px;
+            }
+
+            .word-reveal-container h2 {
+                font-size: 24px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.75rem;
+            }
+
+            .cta-content h2 {
+                font-size: 1.75rem;
+            }
+
+            .useful-links-grid .links-col {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+
+            .step-card {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+        }
+
+        /* PDF Preview Modal styling */
+        .pdf-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: rgba(25, 8, 60, 0.4);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pdf-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .pdf-modal-content {
+            background-color: #ffffff;
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .pdf-modal.show .pdf-modal-content {
+            transform: scale(1);
+        }
+
+        .pdf-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: #1A1A1A;
+            font-size: 32px;
+            font-weight: 300;
+            cursor: pointer;
+            z-index: 2010;
+            transition: color 0.2s, transform 0.2s;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pdf-modal-close:hover {
+            color: var(--primary-orange);
+            background: rgba(0, 0, 0, 0.1);
+            transform: rotate(90deg);
+        }
+
+        #pdf-preview-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .pdf-modal-content {
+                width: 95%;
+                height: 90vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="navbar-side">
+                <a href="/">
+                    <svg width="54" height="16" viewBox="0 0 54 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M10.6927 9.19174H3.3809V15.9108H0V0.0880127H3.3809V5.81074H10.6927V0.13098H14.0952V15.9108H10.6927V9.19174Z"
+                            fill="#390F8F" />
+                        <path
+                            d="M18.5353 13.0171V15.955H15.1787V0.110748H26.6883V3.02716H18.5353V6.5854H25.7393V9.65758H18.5353V13.0171Z"
+                            fill="#390F8F" />
+                        <path
+                            d="M34.7317 16C30.3128 16 26.7324 12.4203 26.7324 8C26.7324 3.57973 30.3128 0 34.7317 0C37.7594 0 40.3207 1.67842 41.6688 4.08728C40.3207 4.79355 40.2102 4.86069 38.7085 5.58845C37.9347 4.24035 36.433 3.31386 34.7317 3.31386C32.1462 3.31386 30.0486 5.43538 30.0486 8C30.0486 10.5646 32.1462 12.6835 34.7317 12.6835C36.5004 12.6835 38.0452 11.7328 38.8406 10.2316C40.3423 11.005 40.3881 11.0937 41.8009 11.7355C40.4528 14.2759 37.8457 16 34.7317 16Z"
+                            fill="#390F8F" />
+                        <path d="M42.5078 15.8449V0.110748H45.9103V12.9258H53.9986V15.8449H42.5078Z" fill="#390F8F" />
+                    </svg>
+                </a>
+                <ul class="nav-links" id="nav-links">
+                    <li class="dropdown-trigger">
+                        <div class="nav-item-head">
+                            About Us <i data-lucide="chevron-down" size="16"></i>
+                        </div>
+                        <div class="dropdown-menu about-dropdown">
+                            <ul>
+                                <li><a href="https://www.hfcl.com/our-business">Our Businesses</a></li>
+                                <li><a href="https://www.hfcl.com/operations">Our Facilities</a></li>
+                                <li><a href="https://www.hfcl.com/management-teams">Leadership Team</a></li>
+                                <li><a href="https://www.hfcl.com/csr">Corporate Social Responsibility</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="dropdown-trigger products-trigger">
+                        <div class="nav-item-head">
+                            Products <i data-lucide="chevron-down" size="16"></i>
+                        </div>
+                        <div class="dropdown-menu products-dropdown">
+                            <div class="dropdown-column">
+                                <h4><a href="https://www.hfcl.com/ofc-landing">Fiber Optics</a></h4>
+                                <ul>
+                                    <li><a href="https://www.hfcl.com/optical-fiber-cable/underground-cables">Optical
+                                            Fiber Cables</a></li>
+                                    <li><a href="https://www.hfcl.com/MicroCableSelector">Microduct Cable Advisor<span
+                                                class="new-tag">NEW</span></a></li>
+                                    <li><a href="https://www.hfcl.com/optical-fiber/flexi-bend">Optical Fiber</a></li>
+                                    <li><a href="https://www.hfcl.com/optical-fiber-cable/aerial-cables">Aerial
+                                            Cables</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <h4><a href="https://www.hfcl.com/communicationLanding">Telecommunication</a></h4>
+                                <ul>
+                                    <li><a
+                                            href="https://www.hfcl.com/telecommunication/unlicensed-band-backhaul-radios">Unlicensed
+                                            Band Backhaul Radios</a></li>
+                                    <li><a href="https://www.hfcl.com/telecommunication/wi-fi-access-points">WiFi Access
+                                            Points</a></li>
+                                    <li><a href="https://www.hfcl.com/telecommunication/routers">Routers</a></li>
+                                    <li><a href="https://www.hfcl.com/telecommunication/managed-switches">Managed
+                                            Switches</a></li>
+                                    <li><a href="https://www.hfcl.com/telecommunication/antennas">Accessories</a></li>
+                                    <li><a href="https://www.hfcl.com/telecommunication/network-management-solution">Network
+                                            Management Solution</a></li>
+                                    <li><a href="https://www.hfcl.com/telecommunication/5g-product-portfolio-">5G
+                                            Product Portfolio</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <h4><a href="https://www.hfcl.com/defence-landing">Defence</a></h4>
+                                <ul>
+                                    <li><a href="https://www.hfcl.com/defence/electronic-fuzes">Electronic Fuzes</a>
+                                    </li>
+                                    <li><a href="https://www.hfcl.com/defence/electro-optics">Electro Optics</a></li>
+                                    <li><a href="https://www.hfcl.com/defence/high-capacity-radio-relay">High Capacity
+                                            Radio Relay</a></li>
+                                    <li><a href="https://www.hfcl.com/defence/software-defined-radios">Software Defined
+                                            Radios</a></li>
+                                    <li><a href="https://www.hfcl.com/defence/ground-surveillance-radar">Ground
+                                            Surveillance Radar</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <h4><a href="https://www.hfcl.com/passive-components-landing">Passive Networking
+                                        Components</a></h4>
+                                <ul>
+                                    <li><a
+                                            href="https://www.hfcl.com/passive-networking-components/high-density-cabinets">High
+                                            Density Cabinets</a></li>
+                                    <li><a href="https://www.hfcl.com/passive-networking-components/joint-closures">Joint
+                                            Closures</a></li>
+                                    <li><a href="https://www.hfcl.com/passive-networking-components/optical-splitters">Optical
+                                            Splitters</a></li>
+                                    <li><a
+                                            href="https://www.hfcl.com/passive-networking-components/aerial-cable-accessories">Aerial
+                                            Cable Accessories</a></li>
+                                    <li><a
+                                            href="https://www.hfcl.com/passive-networking-components/fiber-optic-cable-assemblies">Fiber
+                                            Optic Cable Assemblies</a></li>
+                                    <li><a
+                                            href="https://www.hfcl.com/passive-networking-components/copper-cable-assemblies">Copper
+                                            Cable Assemblies</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="https://www.hfcl.com/system-integration">Network Solutions</a></li>
+                    <li><a href="https://www.hfcl.com/company-facts">Investors</a></li>
+                    <li class="dropdown-trigger insights-trigger">
+                        <div class="nav-item-head">
+                            Insights <i data-lucide="chevron-down" size="16"></i>
+                        </div>
+                        <div class="dropdown-menu insights-dropdown">
+                            <ul>
+                                <li><a href="https://www.hfcl.com/insights">Case Studies</a></li>
+                                <li><a href="https://www.hfcl.com/news">News & Events</a></li>
+                                <li><a href="https://www.hfcl.com/newsletter">Newsletters</a></li>
+                                <li><a href="https://www.hfcl.com/blog/">Blogs</a></li>
+                                <li><a href="https://www.hfcl.com/white-papers/">White Papers</a></li>
+                                <li><a href="https://www.hfcl.com/webinar/">Webinars</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="https://www.hfcl.com/careers">Careers</a></li>
+                    <li><a href="https://www.hfcl.com/contact-us">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="nav-actions">
+                <div class="mobile-toggle" id="mobile-toggle">
+                    <i data-lucide="menu" size="24"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero active">
+        <img src="assets/hero.jpg" alt="Data Center" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <h1>Empowering the World's<br>Largest Data Centers</h1>
+            <p>Hyperscale-ready, high-capacity DCI Solutions</p>
+        </div>
+    </section>
+
+    <!-- Advantage -->
+    <section class="advantage">
+        <div class="section-container advantage-grid reveal">
+            <div class="advantage-left">
+                <h2>Power Hyperscale Growth with Future-ready DCI Solutions</h2>
+            </div>
+            <div class="advantage-right">
+                <p>800G performance. 99.999% uptime. 40% lower TCO.<br>That's our Data Center Interconnect (DCI)
+                    Solutions Advantage.</p>
+                <a href="https://www.hfcl.com/contact-us" class="btn-orange">
+                    Schedule a meeting
+                    <div class="icon-embed">
+                        <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path class="button_square"
+                                d="M18 4C18 1.79086 19.7909 0 22 0H38C40.2091 0 42 1.79086 42 4V20C42 22.2091 40.2091 24 38 24H22C19.7909 24 18 22.2091 18 20V4Z"
+                                fill="white"></path>
+                            <path class="button_arrow arrow1"
+                                d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                fill="#FC5100"></path>
+                            <path class="button_arrow arrow2"
+                                d="M12.6364 12.6364C12.9879 12.2849 12.9879 11.7151 12.6364 11.3636L6.90883 5.63604C6.55736 5.28457 5.98751 5.28457 5.63604 5.63604C5.28457 5.98751 5.28457 6.55736 5.63604 6.90883L10.7272 12L5.63604 17.0912C5.28457 17.4426 5.28457 18.0125 5.63604 18.364C5.98751 18.7154 6.55736 18.7154 6.90883 18.364L12.6364 12.6364ZM0 12.9H12V11.1H0V12.9Z"
+                                fill="#FC5100"></path>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="section-container">
+            <div class="word-reveal-container reveal">
+                <h2>From edge to core. From India to the world. HFCL <br /> keeps your data moving faster, safer, and
+                    smarter.</h2>
+            </div>
+            <div class="features-grid reveal">
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="wifi" size="32"></i></div>
+                    <h3>Beyond 800G Optical Capacity per Wavelength</h3>
+                    <p>Deliver over 800G per wavelength and move the world's heaviest data workloads instantly. Scale
+                        globally with zero bottlenecks, ultra-low latency, and infrastructure built to future-proof
+                        exponential data growth.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="clipboard-check" size="32"></i></div>
+                    <h3>99.999% Uptime for Mission-Critical Reliability</h3>
+                    <p>Ensure always-on operations with carrier-grade DCI infrastructure delivering 99.999% availability
+                        across high-demand, latency-sensitive, and multi-site environments. Keep your critical services
+                        online, no compromise.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="hand-coins" size="32"></i></div>
+                    <h3>Up to 40% Lower TCO</h3>
+                    <p>Optimize both CAPEX and OPEX with HFCL's intelligent design and localized manufacturing, reducing
+                        total lifecycle costs by up to 40% while maintaining high-performance, scalable connectivity.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="shield-check" size="32"></i></div>
+                    <h3>Carrier-grade Security</h3>
+                    <p>Protect sensitive data with end-to-end Layer-1 encryption, tamper-evident enclosures, and
+                        ruggedized, fire-rated designs, ensuring compliance and resilience for mission-critical DCI
+                        applications worldwide.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="globe" size="32"></i></div>
+                    <h3>Proven Global Deployments</h3>
+                    <p>Trusted by leading telecom operators, cloud providers, and hyperscale data centers in 40+
+                        countries, HFCL's DCI solutions deliver high-speed, reliable interconnectivity at a global
+                        scale.</p>
+                </div>
+            </div>
+            <a href="https://www.hfcl.com/contact-us" class="btn-orange reveal" style="margin-top: 4rem;">
+                Get in Touch
+                <div class="icon-embed">
+                    <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="button_square"
+                            d="M18 4C18 1.79086 19.7909 0 22 0H38C40.2091 0 42 1.79086 42 4V20C42 22.2091 40.2091 24 38 24H22C19.7909 24 18 22.2091 18 20V4Z"
+                            fill="white"></path>
+                        <path class="button_arrow arrow1"
+                            d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                            fill="#FC5100"></path>
+                        <path class="button_arrow arrow2"
+                            d="M12.6364 12.6364C12.9879 12.2849 12.9879 11.7151 12.6364 11.3636L6.90883 5.63604C6.55736 5.28457 5.98751 5.28457 5.63604 5.63604C5.28457 5.98751 5.28457 6.55736 5.63604 6.90883L10.7272 12L5.63604 17.0912C5.28457 17.4426 5.28457 18.0125 5.63604 18.364C5.98751 18.7154 6.55736 18.7154 6.90883 18.364L12.6364 12.6364ZM0 12.9H12V11.1H0V12.9Z"
+                            fill="#FC5100"></path>
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="portfolio">
+        <div class="section-container">
+            <div class="word-reveal-container reveal">
+                <h2>Explore HFCL's End-to-End DCI Portfolio.</h2>
+            </div>
+            <div class="portfolio-grid reveal">
+                <a href="https://www.hfcl.com/optical-fiber-cable/underground-cables" class="portfolio-card">
+                    <div class="portfolio-image"><img src="assets/img1.jpg" alt="OFC"></div>
+                    <div class="portfolio-info">
+                        <h3>Optical Fiber Cables</h3>
+                        <p>HFCL fiber cables form the backbone of high-speed, high-density interconnects, ensuring
+                            low-loss reliability across data centers and long-haul networks.</p>
+                        <div class="icon-embed"
+                            style="width: 32px; height: 20px; align-self: flex-end; margin-top: auto;">
+                            <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path class="button_arrow arrow1"
+                                    d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                    fill="#FC5100"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://www.hfcl.com/passive-networking-components/fiber-optic-cable-assemblies"
+                    class="portfolio-card">
+                    <div class="portfolio-image"><img src="assets/img2.jpg" alt="Assemblies"></div>
+                    <div class="portfolio-info">
+                        <h3>Fiber Cable Assemblies</h3>
+                        <p>Our cable assemblies deliver plug-and-play precision, reducing installation time and effort,
+                            including distribution assemblies, duplex patch cords, pigtails, and MPO trunks.</p>
+                        <div class="icon-embed"
+                            style="width: 32px; height: 20px; align-self: flex-end; margin-top: auto;">
+                            <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path class="button_arrow arrow1"
+                                    d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                    fill="#FC5100"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://www.hfcl.com/passive-networking-components/high-density-cabinets"
+                    class="portfolio-card">
+                    <div class="portfolio-image"><img src="assets/img3.jpg" alt="Panels"></div>
+                    <div class="portfolio-info">
+                        <h3>Panels</h3>
+                        <p>High-density panels deliver organized, scalable fiber and copper management using patch
+                            panels, adapter modules, and splice cassettes for global networks.</p>
+                        <div class="icon-embed"
+                            style="width: 32px; height: 20px; align-self: flex-end; margin-top: auto;">
+                            <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path class="button_arrow arrow1"
+                                    d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                    fill="#FC5100"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+                <a href="https://www.hfcl.com/passive-networking-components/copper-cable-assemblies"
+                    class="portfolio-card">
+                    <div class="portfolio-image"><img src="assets/img4.jpg" alt="Copper"></div>
+                    <div class="portfolio-info">
+                        <h3>Copper Cabling Systems</h3>
+                        <p>Our copper cabling systems complement fiber networks, enabling high-speed Ethernet and
+                            low-latency connectivity with cables, patch cords, jacks, panels, and hybrid flexibility.
+                        </p>
+                        <div class="icon-embed"
+                            style="width: 32px; height: 20px; align-self: flex-end; margin-top: auto;">
+                            <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path class="button_arrow arrow1"
+                                    d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                    fill="#FC5100"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="section-container">
+            <div class="word-reveal-container reveal">
+                <h2>From Rack to Global Network: How HFCL DCI Works for You.</h2>
+            </div>
+            <div class="how-it-works-grid reveal">
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <h3>High-Speed Data Transmission</h3>
+                        <p>Enable high-bandwidth, low-latency data transfer between dispersed data centers, ensuring
+                            mission-critical workloads.</p>
+                    </div>
+                    <div class="step-card">
+                        <h3>Intra-Rack Connectivity</h3>
+                        <p>Enable efficient intra-rack cabling connecting servers, storage, and network devices,
+                            reducing latency.</p>
+                    </div>
+                    <div class="step-card">
+                        <h3>100/400/800G Networks</h3>
+                        <p>Deploy 100G to 800G networks effortlessly with HFCL's high-density MPO and VSFF connectors.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <h3>High-density Fiber Management</h3>
+                        <p>Manage high fiber counts efficiently with easy access, simplified maintenance, and scalable
+                            networks.</p>
+                    </div>
+                </div>
+                <div class="visual-area">
+                    <img src="assets/bg2.jpg" alt="DCI Visualization">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agility -->
+    <section class="agility">
+        <div class="section-container">
+            <div class="word-reveal-container reveal">
+                <h2>Designed for Hyperscale Agility, <br /> From metro to global scale; we build DCI networks that grow
+                    with your business.</h2>
+            </div>
+            <div class="agility-grid reveal">
+                <div class="agility-card">
+                    <div class="agility-image"><img src="assets/agility1.jpg" alt="Cloud"></div>
+                    <div class="agility-info">
+                        <h3>Cloud and Hyperscale Operators</h3>
+                        <p>HFCL DCI solutions enable hyperscale operators to handle multi-terabit workloads with
+                            ultra-low latency and secure inter-data center links, providing scalable, high-density fiber
+                            connectivity that ensures uninterrupted cloud performance and efficient network expansion.
+                        </p>
+                    </div>
+                </div>
+                <div class="agility-card">
+                    <div class="agility-image"><img src="assets/agility2.jpg" alt="Telecom"></div>
+                    <div class="agility-info">
+                        <h3>Telecom Networks</h3>
+                        <p>Telecom operators rely on HFCL DCI solutions for high-capacity, low-latency networks,
+                            supporting 5G backbones, cross-border traffic, and metro network expansion, ensuring
+                            reliable communication, rapid deployment, and future-ready network scalability.</p>
+                    </div>
+                </div>
+                <div class="agility-card">
+                    <div class="agility-image"><img src="assets/agility3.jpg" alt="Financial"></div>
+                    <div class="agility-info">
+                        <h3>Financial Institutions</h3>
+                        <p>HFCL DCI solutions deliver secure, ultra-low-latency interconnectivity for global banks and
+                            trading platforms, enabling real-time transaction processing, high-frequency trading, and
+                            mission-critical financial data transfer with maximum reliability and compliance.</p>
+                    </div>
+                </div>
+                <div class="agility-card">
+                    <div class="agility-image"><img src="assets/agility4.jpg" alt="Enterprise"></div>
+                    <div class="agility-info">
+                        <h3>Global Enterprises</h3>
+                        <p>Global enterprises leverage HFCL DCI solutions for high-speed, secure interconnects across
+                            offices, data centers, and cloud platforms, ensuring seamless collaboration,
+                            mission-critical application performance, and scalable infrastructure for distributed
+                            operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Slider -->
+    <section class="insights" id="insights">
+        <div class="section-container">
+            <div class="word-reveal-container reveal">
+                <h2>Insights</h2>
+            </div>
+            <div class="swiper insights-swiper reveal">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="insights-feature-card">
+                            <div class="insights-content">
+                                <span class="playbook-tag">Case study</span>
+                                <h3>U.S. Hyperscale Tech Giant Transforms Expansion with HFCL's Compact IBR Cable.</h3>
+                                <p>
+                                    HFCL's 864F IBR Micro Cable increased the network capacity by 2x without new
+                                    infrastructure. Its compact, efficient design solves space and installation
+                                    challenges while supporting sustainability goals. The deployment sets a benchmark
+                                    for high-performance fiber in constrained environment.
+                                </p>
+                                <a href="https://www.hfcl.com/delivering-2x-network-performance" class="read-more-btn">
+                                    Read More
+                                    <div class="icon-embed">
+                                            <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path class="button_square"
+                                                    d="M18 4C18 1.79086 19.7909 0 22 0H38C40.2091 0 42 1.79086 42 4V20C42 22.2091 40.2091 24 38 24H22C19.7909 24 18 22.2091 18 20V4Z"
+                                                    fill="#FC5100"></path>
+                                                <path class="button_arrow arrow1"
+                                                    d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                                    fill="white"></path>
+                                                <path class="button_arrow arrow2"
+                                                    d="M12.6364 12.6364C12.9879 12.2849 12.9879 11.7151 12.6364 11.3636L6.90883 5.63604C6.55736 5.28457 5.98751 5.28457 5.63604 5.63604C5.28457 5.98751 5.28457 6.55736 5.63604 6.90883L10.7272 12L5.63604 17.0912C5.28457 17.4426 5.28457 18.0125 5.63604 18.364C5.98751 18.7154 6.55736 18.7154 6.90883 18.364L12.6364 12.6364ZM0 12.9H12V11.1H0V12.9Z"
+                                                    fill=""></path>
+                                            </svg>
+                                        </div>
+                                </a>
+                            </div>
+                            <div class="insights-image">
+                                <img src="assets/bg3.jpg" alt="IBR Cable">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="insights-feature-card">
+                            <div class="insights-content">
+                                <span class="playbook-tag">Playbook</span>
+                                <h3>India’s DCI Revolution<br>Begins Here</h3>
+                                <p>
+                                    India’s digital infrastructure is entering a defining decade. As AI, cloud, and
+                                    hyperscale demand accelerate, Data Center Interconnect (DCI) is becoming the
+                                    backbone of the country’s next wave of growth.
+                                    This playbook delivers a clear, data-backed view of the trends, opportunities, and
+                                    infrastructure decisions shaping India’s DCI future between 2025 and 2035.
+                                </p>
+                                <div class="btn-wrapper">
+                                    <a href="javascript:void(0);"
+                                        class="read-more-btn preview-playbook-btn">
+                                        Preview
+                                        <div class="icon-embed">
+                                            <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path class="button_square"
+                                                    d="M18 4C18 1.79086 19.7909 0 22 0H38C40.2091 0 42 1.79086 42 4V20C42 22.2091 40.2091 24 38 24H22C19.7909 24 18 22.2091 18 20V4Z"
+                                                    fill="#FC5100"></path>
+                                                <path class="button_arrow arrow1"
+                                                    d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                                    fill="white"></path>
+                                                <path class="button_arrow arrow2"
+                                                    d="M12.6364 12.6364C12.9879 12.2849 12.9879 11.7151 12.6364 11.3636L6.90883 5.63604C6.55736 5.28457 5.98751 5.28457 5.63604 5.63604C5.28457 5.98751 5.28457 6.55736 5.63604 6.90883L10.7272 12L5.63604 17.0912C5.28457 17.4426 5.28457 18.0125 5.63604 18.364C5.98751 18.7154 6.55736 18.7154 6.90883 18.364L12.6364 12.6364ZM0 12.9H12V11.1H0V12.9Z"
+                                                    fill=""></path>
+                                            </svg>
+                                        </div>
+                                    </a>
+                                    <a href="assets/HFCL-Playbook.pdf" download="HFCL-Playbook.pdf" class="btn-orange">
+                                        Download
+                                        <div class="icon-embed">
+                                            <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path class="button_square"
+                                                    d="M18 4C18 1.79086 19.7909 0 22 0H38C40.2091 0 42 1.79086 42 4V20C42 22.2091 40.2091 24 38 24H22C19.7909 24 18 22.2091 18 20V4Z"
+                                                    fill="white"></path>
+                                                <path class="button_arrow arrow1"
+                                                    d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                                    fill="#FC5100"></path>
+                                                <path class="button_arrow arrow2"
+                                                    d="M12.6364 12.6364C12.9879 12.2849 12.9879 11.7151 12.6364 11.3636L6.90883 5.63604C6.55736 5.28457 5.98751 5.28457 5.63604 5.63604C5.28457 5.98751 5.28457 6.55736 5.63604 6.90883L10.7272 12L5.63604 17.0912C5.28457 17.4426 5.28457 18.0125 5.63604 18.364C5.98751 18.7154 6.55736 18.7154 6.90883 18.364L12.6364 12.6364ZM0 12.9H12V11.1H0V12.9Z"
+                                                    fill="#FC5100"></path>
+                                            </svg>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="insights-image">
+                                <img src="assets/bg5.png" alt="Data Center">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="insights-feature-card">
+                            <div class="insights-content">
+                                <span class="playbook-tag">Blog</span>
+                                <h3>Unleashing the Potential: Intermittent Bonded Ribbon Cable Use Cases in Data Centers
+                                </h3>
+                                <p>
+                                    Intermittently Bonder Ribbon (IBR) cables offer a range of benefits that make them
+                                    an excellent choice to support such data center infrastructure growth. In this
+                                    article, we will explore the various use cases of IBR cables in data centers and
+                                    shed light on their application strengths and deployment best practices.
+                                </p>
+                                <a href="https://www.hfcl.com/blog/intermittentbondedribboncablefordatacentre"
+                                    class="read-more-btn">
+                                    Read More 
+                                    <div class="icon-embed">
+                                            <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path class="button_square"
+                                                    d="M18 4C18 1.79086 19.7909 0 22 0H38C40.2091 0 42 1.79086 42 4V20C42 22.2091 40.2091 24 38 24H22C19.7909 24 18 22.2091 18 20V4Z"
+                                                    fill="#FC5100"></path>
+                                                <path class="button_arrow arrow1"
+                                                    d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                                    fill="white"></path>
+                                                <path class="button_arrow arrow2"
+                                                    d="M12.6364 12.6364C12.9879 12.2849 12.9879 11.7151 12.6364 11.3636L6.90883 5.63604C6.55736 5.28457 5.98751 5.28457 5.63604 5.63604C5.28457 5.98751 5.28457 6.55736 5.63604 6.90883L10.7272 12L5.63604 17.0912C5.28457 17.4426 5.28457 18.0125 5.63604 18.364C5.98751 18.7154 6.55736 18.7154 6.90883 18.364L12.6364 12.6364ZM0 12.9H12V11.1H0V12.9Z"
+                                                    fill=""></path>
+                                            </svg>
+                                        </div>
+                                </a>
+                            </div>
+                            <div class="insights-image">
+                                <img src="assets/bg4.jpg" alt="Data Center">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="insights-nav">
+                    <button class="nav-btn prev-btn"><i data-lucide="chevron-left" size="20"></i></button>
+                    <span class="nav-page" id="swiper-pagination">1 / 3</span>
+                    <button class="nav-btn next-btn"><i data-lucide="chevron-right" size="20"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="section-container reveal">
+            <div class="cta-content">
+                <h2>Upgrade to Hyperscale Connectivity</h2>
+                <p>Let our experts help you unlock 800G performance with <br /> five-nine reliability.</p>
+                <a href="https://www.hfcl.com/contact-us" class="btn-orange cta-btn">
+                    Schedule a meeting
+                    <div class="icon-embed">
+                        <svg width="100%" height="100%" viewBox="18 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- <path class="button_square"
+                                d="M18 4C18 1.79086 19.7909 0 22 0H38C40.2091 0 42 1.79086 42 4V20C42 22.2091 40.2091 24 38 24H22C19.7909 24 18 22.2091 18 20V4Z"
+                                fill="white"></path> -->
+                            <path class="button_arrow arrow1"
+                                d="M36.6364 12.6364C36.9879 12.2849 36.9879 11.7151 36.6364 11.3636L30.9088 5.63604C30.5574 5.28457 29.9875 5.28457 29.636 5.63604C29.2846 5.98751 29.2846 6.55736 29.636 6.90883L34.7272 12L29.636 17.0912C29.2846 17.4426 29.2846 18.0125 29.636 18.364C29.9875 18.7154 30.5574 18.7154 30.9088 18.364L36.6364 12.6364ZM24 12.9H36V11.1H24V12.9Z"
+                                fill="#FC5100"></path>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="section-container">
+            <div class="faq-grid reveal">
+                <div class="faq-left">
+                    <div class="word-reveal-container">
+                        <h2>FAQ</h2>
+                    </div>
+                </div>
+                <div class="faq-right">
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>How does HFCL's DCI solution support high-capacity and low-latency networks?</h3>
+                                <i data-lucide="plus" size="24"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    HFCL's Data Center Interconnect solutions are designed to enable seamless high-speed
+                                    connectivity between data centers. With advanced optical fiber cabling, breakout
+                                    assemblies, and scalable interconnect systems, HFCL ensures high-capacity data
+                                    transfer, low latency, and reliable network performance for hyperscale cloud
+                                    operators, telecom providers, and large enterprises.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>What is Data Center Interconnect (DCI) and why is it critical for businesses?</h3>
+                                <i data-lucide="plus" size="24"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    Data Center Interconnect (DCI) connects multiple data centers to enable secure,
+                                    high-speed, and low-latency data transfer. It ensures business continuity, disaster
+                                    recovery, and efficient workload management, making it essential for enterprises,
+                                    cloud operators, and financial institutions operating in a globally distributed
+                                    network environment.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Which industries benefit most from DCI solutions?</h3>
+                                <i data-lucide="plus" size="24"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    DCI solutions are vital for hyperscale cloud operators, telecom networks managing 5G
+                                    core and backhaul traffic, financial institutions requiring secure and low-latency
+                                    connectivity, and large enterprises with multiple data centers. These industries
+                                    rely on DCI to optimize bandwidth, improve reliability, and maintain uninterrupted
+                                    services.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>How do DCI solutions enhance network scalability and reliability?</h3>
+                                <i data-lucide="plus" size="24"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>
+                                    DCI solutions enable organizations to scale their network infrastructure efficiently
+                                    while maintaining high performance. By optimizing data flow, reducing latency, and
+                                    supporting high-density optical connectivity, HFCL's DCI solutions ensure resilient,
+                                    future-proof networks capable of handling growing workloads and complex cross-border
+                                    traffic.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-new">
+        <div class="footer-main">
+            <div class="footer-container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>Useful Links</h3>
+                        <div class="useful-links-grid">
+                            <div class="links-col">
+                                <a href="https://www.hfcl.com/our-business">&gt; About us</a>
+                                <a href="https://www.hfcl.com/ofc-landing">&gt; Products</a>
+                                <a href="https://www.hfcl.com/company-facts">&gt; Investors</a>
+                                <a href="https://www.hfcl.com/e-waste-management">&gt; E-waste Management</a>
+                                <a href="https://www.hfcl.com/wp-content/uploads/2021/02/Public-Notice.pdf">&gt; Public
+                                    Notice</a>
+                            </div>
+                            <div class="links-col">
+                                <a href="https://www.hfcl.com/news">&gt; News</a>
+                                <a href="https://www.hfcl.com/system-integration">&gt; Network Solutions</a>
+                                <a href="https://www.hfcl.com/careers">&gt; Join Us</a>
+                                <a href="https://www.hfcl.com/privacy-policy">&gt; Privacy Policy</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Us</h3>
+                        <div class="contact-info">
+                            <p>8, Commercial Complex, Masjid Moth, Greater Kailash-II, New Delhi-110048, India</p>
+                            <p>Email: info@hfcl.com</p>
+                            <p>Tel : +91-11-35209400/9500</p>
+                            <p>Fax : +91-11-35209525</p>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/company/hfcl-limited" class="social-icon"><i
+                                    data-lucide="linkedin" size="18"></i></a>
+                            <a href="https://www.instagram.com/hfcllimited/" class="social-icon"><i
+                                    data-lucide="instagram" size="18"></i></a>
+                            <a href="https://www.facebook.com/hfclg/" class="social-icon"><i data-lucide="facebook"
+                                    size="18"></i></a>
+                            <a href="https://x.com/hfclg?lang=en" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.youtube.com/channel/UC7DsrJOOuofW4mfsJf6oEBA" class="social-icon"><i
+                                    data-lucide="youtube" size="18"></i></a>
+                        </div>
+                        <a class="linkedin-badge" href='https://www.linkedin.com/company/hfcl-limited/'>
+                            <div class="badge-header">
+                                <i data-lucide="linkedin" size="14"></i>
+                                <span>Follow</span>
+                            </div>
+                            <div class="badge-count">134,136</div>
+                        </a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Find Us</h3>
+                        <div class="map-container">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14622.70316721598!2d77.238674!3d28.537693!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce22b1257937f%3A0xdd2d0e209fcb353d!2sHFCL%20Corporate%20Office!5e1!3m2!1sen!2sin!4v1769510072182!5m2!1sen!2sin"
+                                width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <p>&copy; Copyright 2026 HFCL - All Rights Reserved</p>
+    </footer>
+
+    <!-- PDF Preview Modal -->
+    <div id="pdf-preview-modal" class="pdf-modal">
+        <div class="pdf-modal-content">
+            <span class="pdf-modal-close" id="close-modal-btn">&times;</span>
+            <iframe id="pdf-preview-iframe" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('mobile-open');
+            const icon = mobileToggle.querySelector('svg'); // Lucide icons are SVGs
+            if (navLinks.classList.contains('mobile-open')) {
+                // If open, we want to show 'x'
+                // Remove existing content and re-render 'x'
+                mobileToggle.innerHTML = '<i data-lucide="x" size="24"></i>';
+            } else {
+                // If closed, we want to show 'menu'
+                mobileToggle.innerHTML = '<i data-lucide="menu" size="24"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // Mobile Dropdown Expand
+        document.querySelectorAll('.nav-item-head').forEach(header => {
+            header.addEventListener('click', (e) => {
+                if (window.innerWidth <= 900) {
+                    const trigger = header.parentElement;
+                    trigger.classList.toggle('active');
+                }
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                const isOpen = parent.classList.contains('open');
+
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                document.querySelectorAll('.faq-question i').forEach(i => i.setAttribute('data-lucide', 'plus'));
+
+                if (!isOpen) {
+                    parent.classList.add('open');
+                    item.querySelector('i').setAttribute('data-lucide', 'minus');
+                }
+                lucide.createIcons();
+            });
+        });
+
+        // Swiper initialization
+        const swiper = new Swiper('.insights-swiper', {
+            loop: true,
+            speed: 800,
+            on: {
+                init: function () {
+                    const total = document.querySelectorAll('.insights-swiper .swiper-slide:not(.swiper-slide-duplicate)').length;
+                    document.getElementById('swiper-pagination').innerText = `1 / ${total}`;
+                },
+                slideChange: function () {
+                    const total = document.querySelectorAll('.insights-swiper .swiper-slide:not(.swiper-slide-duplicate)').length;
+                    document.getElementById('swiper-pagination').innerText = `${this.realIndex + 1} / ${total}`;
+                }
+            }
+        });
+
+        document.querySelector('.prev-btn').addEventListener('click', () => swiper.slidePrev());
+        document.querySelector('.next-btn').addEventListener('click', () => swiper.slideNext());
+
+        // Reveal animations on scroll
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(revealCallback, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // PDF Modal logic
+        const pdfModal = document.getElementById('pdf-preview-modal');
+        const pdfIframe = document.getElementById('pdf-preview-iframe');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        if (pdfModal && pdfIframe && closeModalBtn) {
+            // Event delegation to catch clicks on original or cloned preview buttons
+            document.addEventListener('click', (e) => {
+                const targetBtn = e.target.closest('.preview-playbook-btn');
+                if (targetBtn) {
+                    e.preventDefault();
+                    pdfIframe.src = 'assets/preview-PDF.pdf';
+                    pdfModal.style.display = 'flex';
+                    setTimeout(() => {
+                        pdfModal.classList.add('show');
+                    }, 10);
+                }
+            });
+
+            const closeModal = () => {
+                pdfModal.classList.remove('show');
+                setTimeout(() => {
+                    pdfModal.style.display = 'none';
+                    pdfIframe.src = '';
+                }, 400);
+            };
+
+            closeModalBtn.addEventListener('click', closeModal);
+
+            pdfModal.addEventListener('click', (e) => {
+                if (e.target === pdfModal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && pdfModal.classList.contains('show')) {
+                    closeModal();
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
